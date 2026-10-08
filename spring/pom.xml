@@ -8,7 +8,7 @@
     <name>Example of using Scriptella from Spring</name>
 
     <properties>
-        <scriptella.version>1.4</scriptella.version>
+        <scriptella.version>1.6</scriptella.version>
         <org.springframework.version>5.3.39</org.springframework.version>
         <maven.compiler.release>17</maven.compiler.release>
     </properties>
