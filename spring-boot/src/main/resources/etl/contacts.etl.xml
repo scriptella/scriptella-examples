@@ -1,0 +1,11 @@
+<!DOCTYPE etl SYSTEM "https://scriptella.org/dtd/etl.dtd">
+<etl>
+    <connection id="csv" driver="csv" url="contacts.csv"/>
+    <connection id="db" driver="spring" url="dataSource"/>
+    <query connection-id="csv">
+        <script connection-id="db">
+            INSERT INTO contacts (import_id, contact_id, display_name, source_system)
+            VALUES (?importId, CAST(?id AS INTEGER), UPPER(TRIM(?name)), ?sourceSystem);
+        </script>
+    </query>
+</etl>
