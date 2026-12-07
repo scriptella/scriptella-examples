@@ -24,8 +24,7 @@ public final class ContactsImportApplication extends CoilBaseJexApplication {
         db().executeScriptResource("schema.sql");
 
         var controller = new ContactController(new ContactImporter(pool), new ContactRepository(db()));
-        jex.post("/contacts/import", controller::importContacts);
-        jex.get("/contacts", controller::listContacts);
+        jex.routing(new ContactController$Route(controller));
     }
 
     public static void main(String[] args) {

@@ -1,10 +1,16 @@
 package org.scriptella.examples.contactsimport;
 
+import io.avaje.http.api.Controller;
+import io.avaje.http.api.Get;
+import io.avaje.http.api.Post;
+import io.avaje.http.api.Produces;
 import io.avaje.jex.http.Context;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
-final class ContactController {
+@Controller("/contacts")
+public final class ContactController {
     private static final int MAX_CSV_BYTES = 1024 * 1024;
 
     private final ContactImporter importer;
@@ -15,7 +21,9 @@ final class ContactController {
         this.contacts = contacts;
     }
 
-    void importContacts(Context ctx) throws IOException {
+    @Post("/import")
+    @Produces(statusCode = 200)
+    public void importContacts(Context ctx) throws IOException {
         String contentType = ctx.header("Content-Type");
         if (contentType == null || !"text/csv".equalsIgnoreCase(contentType.split(";", 2)[0].trim())) {
             ctx.status(415).json(Map.of("error", "expected_text_csv"));
@@ -48,7 +56,8 @@ final class ContactController {
                 "rowsAffected", statistics.getUpdateCount()));
     }
 
-    void listContacts(Context ctx) {
-        ctx.json(contacts.findAll());
+    @Get
+    public List<ContactRepository.Contact> listContacts() {
+        return contacts.findAll();
     }
 }
