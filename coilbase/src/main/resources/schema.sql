@@ -1,0 +1,5 @@
+CREATE TABLE contacts (
+    id INTEGER PRIMARY KEY CHECK (id > 0),
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL
+);

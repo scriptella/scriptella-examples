@@ -1,0 +1,13 @@
+<!DOCTYPE etl SYSTEM "https://scriptella.org/dtd/etl.dtd">
+<etl>
+    <connection id="csv" driver="csv" url="${csvUrl}">
+        encoding=UTF-8
+    </connection>
+    <connection id="db" driver="org.scriptella.examples.contactsimport.PooledJdbcDriver"/>
+    <query connection-id="csv">
+        <script connection-id="db">
+            MERGE INTO contacts (id, name, email) KEY (id)
+            VALUES (CAST(?id AS INTEGER), TRIM(?name), LOWER(TRIM(?email)));
+        </script>
+    </query>
+</etl>
