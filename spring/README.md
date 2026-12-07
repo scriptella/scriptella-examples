@@ -1,6 +1,9 @@
 Spring integration example
 =======================
 
+For modern Spring applications, use the [Spring Boot example](../spring-boot/)
+with annotation-based Java configuration. This example uses legacy Spring XML.
+
 This example shows how to call Scriptella 1.6 in a Spring 5.3 application with
 a configured H2 DataSource. Usage of Maven is also demonstrated.
 
