@@ -5,6 +5,9 @@ Scriptella ETL usage examples
 
 Scriptella requires Java 17 or newer. See each example for its database version.
 
+The [schema evolution example](schema-evolution/) uses Scriptella 1.8.0 and H2
+to initialize and incrementally upgrade a database using its stored schema version.
+
 The [Spring Boot example](spring-boot/) demonstrates a Java-configured CSV
 import using Scriptella 1.7.0 and the application DataSource.
 
